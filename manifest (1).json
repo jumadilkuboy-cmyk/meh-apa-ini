@@ -1,0 +1,9 @@
+{
+  "type": "preload-native",
+  "name": "ChunkSched",
+  "author": "custom",
+  "version": "0.1.0",
+  "entry": "libchunksched.so",
+  "description": "Eksperimental: penjadwal prioritas thread untuk mengurangi stutter.",
+  "minecraft_versions": []
+}
