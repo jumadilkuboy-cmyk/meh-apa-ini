@@ -1,4 +1,4 @@
-/* ChunkSched 0.2.0 (eksperimental): pengatur PRIORITAS THREAD untuk Bedrock Android.
+/* ChunkSched 0.3.0 (eksperimental): pengatur PRIORITAS THREAD untuk Bedrock Android.
  * Tidak meng-hook kode game dan tidak mengurutkan chunk. Membaca /proc/self/task,
  * dan hanya di mode=apply menaikkan nice thread yang cocok dengan pola Anda. */
 #define _GNU_SOURCE
@@ -23,7 +23,7 @@
 #define LOG(...) (printf(__VA_ARGS__), putchar('\n'), fflush(stdout))
 #endif
 #define EXPORT __attribute__((visibility("default")))
-#define VERSION "0.2.0"
+#define VERSION "0.3.0"
 
 enum { MAX_THREADS = 1024, MAX_PATTERNS = 8, MAX_CHANGED = 24, NAME = 16, MIN_PATTERN = 3, TOP = 12 };
 
@@ -228,7 +228,7 @@ static void apply_changes(const Config *c, const Thread *list, int n) {
 
 static int by_delta(const void *a, const void *b) {
     unsigned long long x = ((const Thread *)a)->delta, y = ((const Thread *)b)->delta;
-    return (x < y) - (x > y);
+    return (x > y) - (x < y);
 }
 
 static void report(const Config *c, Thread *list, int n, double seconds) {
@@ -237,7 +237,7 @@ static void report(const Config *c, Thread *list, int n, double seconds) {
     unsigned long long total = 0;
     for (int i = 0; i < n; i++) total += list[i].delta;
     qsort(list, (size_t)n, sizeof *list, by_delta);
-    LOG("--- %d thread, total CPU %.0f%% (100%% = 1 core) ---", n, 100.0 * (double)total / one_core);
+    LOG("--- ChunkSched %s: %d thread, total CPU %.0f%% (100%% = 1 core) ---", VERSION, n, 100.0 * (double)total / one_core);
     for (int i = 0; i < n && i < TOP && list[i].delta > 0; i++)
         LOG("%5.1f%% nice=%-3d tid=%-6d %-15s %s", 100.0 * (double)list[i].delta / one_core,
             list[i].nice, list[i].tid, list[i].name,
