@@ -1,4 +1,4 @@
-name: build-chunksched
+name: build-chunksched-0.3.0
 on:
   push:
   workflow_dispatch:
@@ -20,7 +20,7 @@ jobs:
           echo "$SYMS"
           [ "$(grep -c ' T PLMod_' <<<"$SYMS")" -eq 4 ]
           cp manifest.json out/ChunkSched/
-          cp chunksched.conf out/ChunkSched/config/
+          cp config/chunksched.conf out/ChunkSched/config/
           (cd out && zip -r ../ChunkSched.levipack ChunkSched)
       - uses: actions/upload-artifact@v7
         with:
