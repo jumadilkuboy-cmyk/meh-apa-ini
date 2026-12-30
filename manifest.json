@@ -1,0 +1,6 @@
+{
+  "name": "LogcatDumper",
+  "entry": "liblogcatdumper.so",
+  "version": "1.0.0",
+  "type": "preload-native"
+}
